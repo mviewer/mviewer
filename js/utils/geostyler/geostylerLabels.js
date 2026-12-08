@@ -104,7 +104,9 @@ export const createStyleWithLabels = async (geoStylerStyle, metersPerUnit = 1) =
     const labels = labelStyles.flatMap((entry) => {
       if (entry.scale.min !== undefined && scale < entry.scale.min) return [];
       if (entry.scale.max !== undefined && scale >= entry.scale.max) return [];
-      return evaluate(entry.style, labelFeature, resolution);
+      const styles = evaluate(entry.style, labelFeature, resolution);
+      styles.forEach((style) => style.getText()?.setOverflow(true));
+      return styles;
     });
     return [...evaluate(symbolStyle, feature, resolution), ...labels];
   };
