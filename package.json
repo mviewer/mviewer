@@ -27,7 +27,7 @@
   },
   "homepage": ".",
   "dependencies": {
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   },
   "devDependencies": {
     "prettier": "^3.9.10",
