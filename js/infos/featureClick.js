@@ -1,3 +1,11 @@
+const isCluster = (feature) => {
+  const members = feature.get("features");
+  return (
+    Array.isArray(members) &&
+    members.every((member) => member instanceof ol.Feature)
+  );
+};
+
 /**
  * Normalizes a feature selection and expands cluster members for information queries.
  * @param {ol.Feature|ol.Feature[]} features Selected features or cluster features.
@@ -7,8 +15,7 @@
 export const getClickedFeatures = (features, expandClusters = true) => {
   const selection = Array.isArray(features) ? features : features ? [features] : [];
   const items = selection.flatMap((feature) => {
-    const members = expandClusters ? feature.get("features") : undefined;
-    return Array.isArray(members) ? members : [feature];
+    return expandClusters && isCluster(feature) ? feature.get("features") : [feature];
   });
   return [...new Set(items)];
 };
