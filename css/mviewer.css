@@ -751,7 +751,7 @@ img.mv-logo {
 	color: var(--mv-color-body);
 }
 
-.big-legend img {
+.mv-legend {
 	max-width: 220px;
 	margin-bottom: .5em;
 }

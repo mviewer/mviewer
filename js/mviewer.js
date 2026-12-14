@@ -4440,7 +4440,7 @@ mviewer = (function () {
     },
 
     legendSize: function (img) {
-      if (img.width > 220) {
+      if (img.naturalWidth > 500) {
         //$(img).addClass("big-legend");
         img.closest("div")?.classList.add("big-legend");
         img.parentElement?.insertAdjacentHTML(
