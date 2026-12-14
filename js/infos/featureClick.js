@@ -1,8 +1,7 @@
 const isCluster = (feature) => {
   const members = feature.get("features");
   return (
-    Array.isArray(members) &&
-    members.every((member) => member instanceof ol.Feature)
+    Array.isArray(members) && members.every((member) => member instanceof ol.Feature)
   );
 };
 
