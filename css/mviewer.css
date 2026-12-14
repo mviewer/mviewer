@@ -1372,7 +1372,7 @@ li.mv-nav-item {
 	opacity: 1;
 }
 
-#right-panel .featureInfo__default .item.active {
+#right-panel .popup-content .item.active {
 	overflow-y: auto;
 	padding-bottom: 10px;
 	padding-right: 10px;
