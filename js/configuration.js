@@ -85,6 +85,17 @@ var configuration = (function () {
       return vectorLayer;
     });
   }
+
+  function _parseCsvCoordinate(value) {
+    if (typeof value !== "string") return NaN;
+    const coordinate = value.trim().replace(",", ".");
+    // Validate the entire value to avoid silently truncating invalid coordinates.
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(coordinate)) {
+      return NaN;
+    }
+    return Number(coordinate);
+  }
+
   /**
    * Usefull to decode string encoded hex code
    * @param {string} str
@@ -1133,8 +1144,12 @@ var configuration = (function () {
                             result.data.forEach((row) => {
                               let geometry;
                               if (!layer.geojsonField) {
-                                const lon = parseFloat(row[layer.xfield || "longitude"]);
-                                const lat = parseFloat(row[layer.yfield || "latitude"]);
+                                const lon = _parseCsvCoordinate(
+                                  row[layer.xfield || "longitude"]
+                                );
+                                const lat = _parseCsvCoordinate(
+                                  row[layer.yfield || "latitude"]
+                                );
                                 if (Number.isFinite(lon) && Number.isFinite(lat)) {
                                   geometry = new ol.geom.Point(
                                     ol.proj.transform(
