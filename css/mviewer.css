@@ -1296,12 +1296,16 @@ li.mv-nav-item {
 	text-align: center;
 }
 
-#right-panel .featureInfo__default div:has(>.counter-slide) {
-	margin-top: -12em;
-}
-
+#right-panel .featureInfo__default div:has(> .counter-slide), 
 #bottom-panel .featureInfo__default div:has(>.counter-slide) {
-	margin-top: -6em;
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
 }
 
 #bottom-panel .carousel-control-next,
