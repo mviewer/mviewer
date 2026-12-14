@@ -86,6 +86,12 @@ var configuration = (function () {
     });
   }
 
+  /**
+   * Parses a CSV coordinate with a decimal point or comma, allowing surrounding
+   * whitespace and scientific notation. Rejects malformed values without truncation.
+   * @param {string} value Coordinate read from a CSV field.
+   * @returns {number} Parsed coordinate, or NaN for an empty or invalid value.
+   */
   function _parseCsvCoordinate(value) {
     if (typeof value !== "string") return NaN;
     const coordinate = value.trim().replace(",", ".");
