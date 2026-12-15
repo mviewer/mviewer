@@ -30,7 +30,7 @@
     "vite": "^8.4.0"
   },
   "devDependencies": {
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "retire": "^5.7.0"
   }
 }
