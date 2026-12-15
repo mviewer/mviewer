@@ -85,6 +85,23 @@ var configuration = (function () {
       return vectorLayer;
     });
   }
+
+  /**
+   * Parses a CSV coordinate with a decimal point or comma, allowing surrounding
+   * whitespace and scientific notation. Rejects malformed values without truncation.
+   * @param {string} value Coordinate read from a CSV field.
+   * @returns {number} Parsed coordinate, or NaN for an empty or invalid value.
+   */
+  function _parseCsvCoordinate(value) {
+    if (typeof value !== "string") return NaN;
+    const coordinate = value.trim().replace(",", ".");
+    // Validate the entire value to avoid silently truncating invalid coordinates.
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(coordinate)) {
+      return NaN;
+    }
+    return Number(coordinate);
+  }
+
   /**
    * Usefull to decode string encoded hex code
    * @param {string} str
@@ -1133,8 +1150,12 @@ var configuration = (function () {
                             result.data.forEach((row) => {
                               let geometry;
                               if (!layer.geojsonField) {
-                                const lon = parseFloat(row[layer.xfield || "longitude"]);
-                                const lat = parseFloat(row[layer.yfield || "latitude"]);
+                                const lon = _parseCsvCoordinate(
+                                  row[layer.xfield || "longitude"]
+                                );
+                                const lat = _parseCsvCoordinate(
+                                  row[layer.yfield || "latitude"]
+                                );
                                 if (Number.isFinite(lon) && Number.isFinite(lat)) {
                                   geometry = new ol.geom.Point(
                                     ol.proj.transform(
