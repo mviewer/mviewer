@@ -1,0 +1,109 @@
+{{#features}}
+  <li class="item mv-template mv-template-arret" id="{{feature_ol_uid}}">
+    <h3 class="mb-2">
+      {{nom}}
+    </h3>
+    <div class="d-flex flex-wrap gap-1 mb-3">
+      {{#nature}}
+        <span class="badge rounded-pill bg-secondary">{{nature}}</span>
+      {{/nature}}
+    </div>
+    {{#photo}}
+      <img src="{{photo}}" class="img-fluid rounded mb-3" alt="Photo de l’arrêt de {{nom}}" loading="lazy">
+    {{/photo}}
+    <div class="d-grid gap-2">
+      <section class="card">
+        <div class="card-body p-3">
+          <div class="small fw-bold">
+            <i class="ri-map-pin-2-line"></i> LOCALISATION
+          </div>
+          <p class="mb-1">
+            <strong>Commune :</strong> {{commune}}
+          </p>
+          <p class="mb-0">
+            <strong>Code INSEE :</strong> {{code_insee}}
+          </p>
+          {{#comite_ligne}}
+            <p class="mt-1 mb-0">
+              <strong>Comité de ligne :</strong> {{comite_ligne}}
+            </p>
+          {{/comite_ligne}}
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-body p-3">
+          <div class="small fw-bold mb-2">
+            <i class="ri-train-line"></i> SERVICES ET ÉQUIPEMENTS
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item px-0 d-flex justify-content-between gap-2" data-etat="{{tgv}}"> Desserte TGV <span class="etat-oui text-success">
+                <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+              </span>
+              <span class="etat-non text-danger">
+                <i class="ri-close-circle-line" aria-hidden="true"></i>
+              </span>
+              <span class="etat-inconnu text-muted">—</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between gap-2" data-etat="{{guichet}}"> Guichet <span class="etat-oui text-success">
+                <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+              </span>
+              <span class="etat-non text-danger">
+                <i class="ri-close-circle-line" aria-hidden="true"></i>
+              </span>
+              <span class="etat-inconnu text-muted">—</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between gap-2" data-etat="{{borne_dbr}}"> Borne de billetterie <span class="etat-oui text-success">
+                <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+              </span>
+              <span class="etat-non text-danger">
+                <i class="ri-close-circle-line" aria-hidden="true"></i>
+              </span>
+              <span class="etat-inconnu text-muted">—</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between gap-2" data-etat="{{assist_pmr}}"> Assistance PMR <span class="etat-oui text-success">
+                <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+              </span>
+              <span class="etat-non text-danger">
+                <i class="ri-close-circle-line" aria-hidden="true"></i>
+              </span>
+              <span class="etat-inconnu text-muted">—</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between gap-2" data-etat="{{abri_velo}}"> Abri vélo <span class="etat-oui text-success">
+                <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+              </span>
+              <span class="etat-non text-danger">
+                <i class="ri-close-circle-line" aria-hidden="true"></i>
+              </span>
+              <span class="etat-inconnu text-muted">—</span>
+            </li>
+            <li class="list-group-item px-0 d-flex justify-content-between gap-2" data-etat="{{park_voit}}"> Parking voitures <span class="etat-oui text-success">
+                <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+              </span>
+              <span class="etat-non text-danger">
+                <i class="ri-close-circle-line" aria-hidden="true"></i>
+              </span>
+              <span class="etat-inconnu text-muted">—</span>
+            </li>
+            {{#info_dynam}}
+              <li class="list-group-item px-0 d-flex justify-content-between gap-2"> Information dynamique <span>{{info_dynam}}</span>
+              </li>
+            {{/info_dynam}}
+          </ul>
+        </div>
+      </section>
+    </div>
+  </li>
+{{/features}}
+<style>
+  .mv-template-arret .etat-oui,
+  .mv-template-arret .etat-non,
+  .mv-template-arret [data-etat="O"i] .etat-inconnu,
+  .mv-template-arret [data-etat="N"i] .etat-inconnu {
+    display: none;
+  }
+
+  .mv-template-arret [data-etat="O"i] .etat-oui,
+  .mv-template-arret [data-etat="N"i] .etat-non {
+    display: inline;
+  }
+</style>

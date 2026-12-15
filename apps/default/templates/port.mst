@@ -1,0 +1,34 @@
+{{#features}}
+  <li class="item mv-template mv-template-port" id="{{feature_ol_uid}}">
+    <h3 class="mb-3">{{nom}}</h3>
+    <div class="small fw-bold mb-2">ACTIVITÉS</div>
+    <div class="d-flex flex-wrap gap-1">
+      <span class="badge rounded-pill bg-secondary" data-service="{{plaisance}}">
+        <i class="ri-sailboat-line" aria-hidden="true"></i> Plaisance </span>
+      <span class="badge rounded-pill bg-secondary" data-service="{{peche}}">
+        <i class="ri-anchor-line" aria-hidden="true"></i> Pêche </span>
+      <span class="badge rounded-pill bg-secondary" data-service="{{commerce}}">
+        <i class="ri-ship-line" aria-hidden="true"></i> Commerce </span>
+      <span class="badge rounded-pill bg-secondary" data-service="{{reparation_navale}}">
+        <i class="ri-tools-line" aria-hidden="true"></i> Réparation navale </span>
+      <span class="badge rounded-pill bg-secondary" data-service="{{passager}}">
+        <i class="ri-group-line" aria-hidden="true"></i> Transport de passagers </span>
+    </div>
+  </li>
+{{/features}}
+<style>
+  .mv-template-port [data-service] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: normal;
+    text-align: left;
+    font-weight: normal;
+    opacity: .4;
+  }
+
+  .mv-template-port [data-service="true"i] {
+    background-color: #337d7f !important;
+    opacity: 1 !important;
+  }
+</style>
