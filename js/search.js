@@ -1305,6 +1305,7 @@ var search = (function () {
       var label = configuration.searchparameters.inputlabel;
       const searchField = document.querySelector("#searchfield");
       if (searchField) {
+        searchField.removeAttribute("i18n");
         searchField.setAttribute("placeholder", label);
         searchField.setAttribute("title", label);
       }
