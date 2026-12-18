@@ -725,6 +725,8 @@ img.mv-logo {
 }
 
 .layerdisplay-titleLabel {
+	flex: 1;
+	min-width: 0;
 	font-weight: 500;
 	display: flex;
 	flex-direction: row;
@@ -734,11 +736,21 @@ img.mv-logo {
 	align-items: baseline;
 }
 
+.layerdisplay-titleLabel > div {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.layerdisplay-title > .mv-layer-remove {
+	flex-shrink: 0;
+}
+
 .layerdisplay-titleLabel i {
 	margin-right: 5px;
 }
 
 .layerdisplay-titleLabel .mv-grip {
+	flex-shrink: 0;
 	cursor: grabbing;
 }
 
@@ -751,7 +763,7 @@ img.mv-logo {
 	color: var(--mv-color-body);
 }
 
-.big-legend img {
+.mv-legend {
 	max-width: 220px;
 	margin-bottom: .5em;
 }
@@ -836,6 +848,7 @@ img.mv-logo {
 }
 
 .btn__login {
+	flex-shrink: 0;
 	padding: 0 2px;
 }
 
@@ -1296,12 +1309,16 @@ li.mv-nav-item {
 	text-align: center;
 }
 
-#right-panel .featureInfo__default div:has(>.counter-slide) {
-	margin-top: -12em;
-}
-
+#right-panel .featureInfo__default div:has(> .counter-slide), 
 #bottom-panel .featureInfo__default div:has(>.counter-slide) {
-	margin-top: -6em;
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
 }
 
 #bottom-panel .carousel-control-next,
@@ -1372,7 +1389,7 @@ li.mv-nav-item {
 	opacity: 1;
 }
 
-#right-panel .featureInfo__default .item.active {
+#right-panel .popup-content .item.active {
 	overflow-y: auto;
 	padding-bottom: 10px;
 	padding-right: 10px;

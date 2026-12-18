@@ -1,0 +1,31 @@
+{{#features}}
+  <li class="item mv-template" id="{{feature_ol_uid}}">
+    <h3 class="mb-2">{{nom_long}}</h3>
+    <p class="mb-2">{{description}}</p>
+    <p class="mb-3">
+      <strong>Surface :</strong> {{surface}} ha
+    </p>
+    {{#image}}
+      <figure class="mb-3">
+        <img src="{{image}}" class="img-fluid rounded" alt="{{nom_long}}">
+        {{#credit_photo}}
+          <figcaption class="figure-caption mt-1"> Crédit photo : {{credit_photo}}
+          </figcaption>
+        {{/credit_photo}}
+      </figure>
+    {{/image}}
+    <div class="d-flex flex-wrap gap-2">
+      {{#site_web}}
+        <a href="{{site_web}}" class="btn btn-primary btn-sm" target="_blank" rel="noopener"> Site des réserves régionales </a>
+      {{/site_web}}
+      {{#site_web_ext}}
+        <a href="{{site_web_ext}}" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">
+          {{nom}}
+        </a>
+      {{/site_web_ext}}
+      {{#lien_plaquette}}
+        <a href="{{lien_plaquette}}" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener"> Plaquette </a>
+      {{/lien_plaquette}}
+    </div>
+  </li>
+{{/features}}

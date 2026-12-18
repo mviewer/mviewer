@@ -554,6 +554,10 @@ mviewer = (function () {
     } else {
       legendParams["STYLE"] = encodeURIComponent(layer.style);
     }
+    // Controlling GEOSERVER legend appearance with LEGEND_OPTIONS
+    if (layer.owslegendoptions && layer.servertype == "geoserver") {
+      legendParams["LEGEND_OPTIONS"] = encodeURIComponent(layer.owslegendoptions);
+    }
     return legendParams;
   };
 
@@ -578,8 +582,17 @@ mviewer = (function () {
       if (!scale) {
         scale = _calculateScale(_map.getView().getResolution());
       }
-      // TODO: this line of code is not robust since OGC parameter names are not case sensitive
-      legendUrl = `${legendUrl.split("&scale=")[0]}&scale=${scale}`;
+      // Controlling GEOSERVER legend appearance with LEGEND_OPTIONS - CHECK HIDEEMPTYRULES option
+      if (layer.owslegendoptions?.toUpperCase().includes("HIDEEMPTYRULES")) {
+        // calculate BBOX for GEOSERVER
+        const extent = _map.getView().calculateExtent(_map.getSize());
+        const bbox = extent.join(",");
+        const proj = _projection.getCode();
+        legendUrl = `${legendUrl.split("&scale=")[0]}&scale=${scale}&bbox=${bbox}&crs=${proj}`;
+      } else {
+        // TODO: this line of code is not robust since OGC parameter names are not case sensitive
+        legendUrl = `${legendUrl.split("&scale=")[0]}&scale=${scale}`;
+      }
     }
     return legendUrl;
   };
@@ -598,7 +611,11 @@ mviewer = (function () {
     document.querySelector(`#legend-${layerid}`)?.remove();
     var canvas = document.getElementById(`vector-legend-${layerid}`);
     var layer = _overLayers[layerid];
-    if (canvas && layer?.sld && ["csv", "geojson", "kml"].includes(layer.type)) {
+    if (
+      canvas &&
+      layer?.sld &&
+      ["csv", "geojson", "kml", "cluster"].includes(layer.type)
+    ) {
       var sldContent = layer.layer?.get("sldContent");
       var sldContentPromise;
       if (sldContent) {
@@ -3506,7 +3523,7 @@ mviewer = (function () {
         _drawVectorLegend(layer.layerid, layer.legend.items);
       }
 
-      if (layer.sld && ["csv", "geojson", "kml"].includes(layer.type)) {
+      if (layer.sld && ["csv", "geojson", "kml", "cluster"].includes(layer.type)) {
         _drawVectorLegend(layer.layerid);
       }
 
@@ -4427,7 +4444,7 @@ mviewer = (function () {
     },
 
     legendSize: function (img) {
-      if (img.width > 220) {
+      if (img.naturalWidth > 500) {
         //$(img).addClass("big-legend");
         img.closest("div")?.classList.add("big-legend");
         img.parentElement?.insertAdjacentHTML(
