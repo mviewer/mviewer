@@ -406,7 +406,10 @@ var configuration = (function () {
     }
     if (conf.application.titlehelp) {
       const helpTitle = document.querySelector("#help h5.modal-title");
-      if (helpTitle) helpTitle.textContent = conf.application.titlehelp;
+      if (helpTitle) {
+        helpTitle.removeAttribute("i18n");
+        helpTitle.textContent = conf.application.titlehelp;
+      }
     }
     if (conf.application.iconhelp) {
       document
