@@ -2224,6 +2224,8 @@ mviewer = (function () {
         coordinates = geometry.getInteriorPoint().getCoordinates();
       } else if (geometry.getType() === "MultiPolygon") {
         coordinates = geometry.getInteriorPoints().getPoint(0).getCoordinates();
+      } else {
+        coordinates = geometry.getClosestPoint(ol.extent.getCenter(extent));
       }
       xyz = { lon: coordinates[0], lat: coordinates[1], zoom: zoom };
     }
