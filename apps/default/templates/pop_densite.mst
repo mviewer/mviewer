@@ -1,0 +1,55 @@
+{{#features}}
+  <li class="item mv-template" id="{{feature_ol_uid}}">
+    <h2 class="mb-2">{{nom}}</h2>
+    <div class="d-flex flex-wrap gap-1 mb-3">
+      <span class="badge rounded-pill mv-template-badge">{{level}}</span>
+      <span class="badge rounded-pill mv-template-badge">{{millesime}}</span>
+    </div>
+    <div class="d-grid gap-2">
+      <div class="card mv-template-chiffre">
+        <div class="card-body d-flex align-items-center gap-3 p-2">
+          <!-- Icon https://remixicon.com/ -->
+          <i class="ri-group-line icon" aria-hidden="true"></i>
+          <div>
+            <div class="small text-muted">Population</div>
+            <div class="number">
+              <strong class="fs-5">{{p_pop}}</strong> habitants
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card mv-template-chiffre">
+        <div class="card-body d-flex align-items-center gap-3 p-2">
+          <!-- Icon https://remixicon.com/ -->
+          <i class="ri-stack-line icon" aria-hidden="true"></i>
+          <div>
+            <div class="small text-muted">Densité de population</div>
+            <div class="number">
+              <strong class="fs-5">{{densite}}</strong> hab./km²
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>
+{{/features}}
+<style>
+  .mv-template {
+    --mv-color-tpl: #3b8d94;
+  }
+
+  .mv-template-badge {
+    background-color: var(--mv-color-primary);
+  }
+
+  .mv-template-chiffre .icon {
+    color: var(--mv-color-tpl);
+    background-color: color-mix(in srgb, var(--mv-color-tpl) 15%, white);
+    padding: 12px 15px;
+    border-radius: 0.25rem;
+  }
+
+  .mv-template-chiffre .number {
+    color: var(--mv-color-tpl);
+  }
+</style>

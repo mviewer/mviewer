@@ -1,5 +1,6 @@
 server {
     listen 80;
+    http2 off;
     server_name ${NGINX_HOST};
 
     location = / {
